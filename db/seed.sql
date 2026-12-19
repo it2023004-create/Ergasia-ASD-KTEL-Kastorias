@@ -23,7 +23,7 @@ INSERT INTO departures (from_stop, to_stop, time, days) VALUES
     ('Θεσσαλονίκη', 'Καστοριά', '17:30', '1234567'),
     ('Θεσσαλονίκη', 'Καστοριά', '19:30', '57'),
     ('Θεσσαλονίκη', 'Καστοριά', '20:30', '12346'),
-    ('Θεσσαλονίκη', 'Καστοριά', '21:30', '57'),
+    ('Θεσσαλονίκη', 'Καστοριά', '21:30', '57');
 
 INSERT INTO discounts (category, percent, conditions) VALUES
     ('student_seat', 50,
