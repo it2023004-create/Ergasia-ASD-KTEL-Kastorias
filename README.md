@@ -9,7 +9,7 @@
 | POST | `/api/login` | email, password | 200 `{id, name, email}` | 401 «Λάθος email ή κωδικός.» |
 | POST | `/api/logout` | – | 200 | – |
 | GET | `/api/me` | – | 200 `{id, name, email}` | 401 (κανείς συνδεδεμένος) |
-| GET | `/api/my-bookings` | – | 200 `[{code, room, date, time}]` | 401 |
+| GET | `/api/my-bookings` | – | 200 `{code, date, time}` | 401 |
 | POST | `/api/bookings` | room, date, time | 201 `{code}` | 400, 401, 409 |
 | PUT | `/api/bookings/<code>` | date, time | 200 `{message}` | 400, 401, 403 (όχι δική σας), 404, 409 |
 | DELETE | `/api/bookings/<code>` | – | 200 `{message}` | 401, 403, 404 |
