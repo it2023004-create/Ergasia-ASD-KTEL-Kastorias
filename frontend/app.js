@@ -47,7 +47,9 @@ const pages = {
       table.append(el("caption", `${f.from.value} προς ${f.to.value}`));
       const head = el("tr");
       head.append(el("th", "Ώρα αναχώρησης", { scope: "col" }), el("th", "Ημέρες", { scope: "col" }));
-      table.append(el("thead")).firstChild.append(head);
+      const thead = el("thead");
+      thead.append(head);
+      table.append(thead);
       const body = el("tbody");
       for (const d of r.data) {
         const row = el("tr");
