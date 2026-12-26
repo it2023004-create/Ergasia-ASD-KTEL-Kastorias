@@ -71,6 +71,49 @@ const pages = {
     }
   },
 
+  book() {
+    const form = $("#book"), f = form.elements, sel = f.departure;
+    const t = new Date();
+    f.date.min = [t.getFullYear(), String(t.getMonth() + 1).padStart(2, "0"), String(t.getDate()).padStart(2, "0")].join("-");
+
+    api("/api/discounts").then((r) => {
+      if (r.ok) for (const d of r.data) f.discount.append(el("option", `Έκπτωση ${d.percent}%`, { value: d.category }));
+    });
+
+    async function loadDepartures() {
+      sel.replaceChildren(el("option", "Επιλέξτε διαδρομή και ημερομηνία", { value: "" }));
+      say("info", "");
+      if (!f.date.value) return;
+      if (f.from.value === f.to.value) return say("error", "Η αφετηρία και ο προορισμός πρέπει να είναι διαφορετικά.");
+      const weekday = new Date(f.date.value + "T00:00:00").getDay() || 7;
+      const r = await api("/api/departures?" + new URLSearchParams({ from: f.from.value, to: f.to.value, day: weekday }));
+      if (!r.ok) return say("error", r.data.error);
+      if (!r.data.length) return say("info", "Δεν υπάρχουν δρομολόγια αυτή την ημέρα. Επιλέξτε άλλη ημερομηνία.");
+      for (const d of r.data) sel.append(el("option", d.time, { value: d.id }));
+      say("info", `Βρέθηκαν ${r.data.length} δρομολόγια. Επιλέξτε ώρα αναχώρησης.`);
+    }
+    for (const name of ["from", "to", "date"]) f[name].addEventListener("change", loadDepartures);
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("#done").hidden = true;
+      if (!sel.value) return say("error", "Επιλέξτε ώρα αναχώρησης. Διαλέξτε πρώτα διαδρομή και ημερομηνία.");
+      const r = await api("/api/tickets", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          departure_id: Number(sel.value), travel_date: f.date.value,
+          passenger_name: f.name.value, email: f.email.value, discount_category: f.discount.value || null,
+        }),
+      });
+      if (!r.ok) return say("error", r.data.error);
+      $("#code").textContent = r.data.code;
+      say("ok", "Το εισιτήριο δεσμεύτηκε.");
+      $("#done").hidden = false;
+      $("#d-h").focus();
+    });
+  },
+
   cancel() {
     const form = $("#lookup"), box = $("#ticket"), det = $("#details");
     const ask = $("#ask"), cancelBtn = $("#cancel");

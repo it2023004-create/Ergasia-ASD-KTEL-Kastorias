@@ -33,6 +33,7 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1rem}
 dt{font-weight:600}dd{margin:0}
 section.card{margin-top:1.5rem;padding:1rem;border:2px solid var(--ink);border-radius:.4rem}
 footer{margin-top:2rem;border-top:1px solid var(--line);font-size:1rem}
+.code{margin:.25rem 0;font-size:1.75rem;font-weight:800;letter-spacing:.08em}
 [hidden]{display:none!important}
 @media (max-width:48rem){main{margin:1rem 0;border-radius:0;border-left:0;border-right:0}}
 @media (max-width:30rem){dl{grid-template-columns:1fr}button{width:100%}.row button{flex:1 1 100%}}

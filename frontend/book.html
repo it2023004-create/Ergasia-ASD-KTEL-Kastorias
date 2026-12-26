@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Δέσμευση εισιτηρίου – ΚΤΕΛ Καστοριάς (νέα έκδοση)</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="book">
+<a class="skip" href="#main">Μετάβαση στο κύριο περιεχόμενο</a>
+<header>
+<p class="brand"><span>ΚΤΕΛ</span> Καστοριάς</p>
+<nav aria-label="Κύριο μενού"><a href="index.html">Δρομολόγια</a><a href="book.html" aria-current="page">Δέσμευση εισιτηρίου</a><a href="discounts.html">Εκπτώσεις</a><a href="cancel.html">Ακύρωση εισιτηρίου</a></nav>
+</header>
+<main id="main">
+<h1>Δέσμευση εισιτηρίου</h1>
+<p>Επιλέξτε διαδρομή και ημερομηνία και μετά την ώρα αναχώρησης. Δεν χρειάζεται λογαριασμός ούτε πληρωμή.</p>
+<form id="book" novalidate>
+<div class="field"><label for="from">Από</label><select id="from" name="from"><option selected>Καστοριά</option><option>Αθήνα</option><option>Θεσσαλονίκη</option></select></div>
+<div class="field"><label for="to">Προς</label><select id="to" name="to"><option>Καστοριά</option><option>Αθήνα</option><option selected>Θεσσαλονίκη</option></select></div>
+<div class="field"><label for="date">Ημερομηνία ταξιδιού</label><input id="date" name="date" type="date"></div>
+<div class="field"><label for="departure">Ώρα αναχώρησης</label><select id="departure" name="departure"><option value="">Επιλέξτε διαδρομή και ημερομηνία</option></select></div>
+<div class="field"><label for="name">Ονοματεπώνυμο επιβάτη</label><input id="name" name="name" autocomplete="name"></div>
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+<div class="field"><label for="discount">Έκπτωση</label><select id="discount" name="discount"><option value="">Χωρίς έκπτωση</option></select></div>
+<p>Δεν ξέρετε αν δικαιούστε έκπτωση; <a href="discounts.html">Δείτε τις προϋποθέσεις</a>.</p>
+<button type="submit">Δέσμευση εισιτηρίου</button>
+</form>
+<div id="msg" class="msg" aria-live="polite"></div>
+<section id="done" class="card" hidden aria-labelledby="d-h">
+<h2 id="d-h" tabindex="-1">Το εισιτήριο δεσμεύτηκε</h2>
+<p>Ο κωδικός του εισιτηρίου σας είναι:</p>
+<p id="code" class="code"></p>
+<p>Κρατήστε τον κωδικό μαζί με το email σας. Θα τα χρειαστείτε για να ακυρώσετε το εισιτήριο.</p>
+<p><a href="cancel.html">Μετάβαση στην ακύρωση εισιτηρίου</a></p>
+</section>
+</main>
+<footer><p>Εκπαιδευτική εργασία (ΑΣΔ 2026–27). Δεν είναι ο επίσημος ιστότοπος και τα δεδομένα είναι ψεύτικα.</p></footer>
+</body>
+</html>
