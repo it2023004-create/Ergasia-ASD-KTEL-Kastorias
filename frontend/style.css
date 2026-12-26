@@ -1,13 +1,15 @@
-:root{--ink:#10243e;--bg:#fbfcfd;--accent:#0b4f9c;--danger:#a4161a;--line:#8a97a8;--ok:#0b6b2f;--focus:#ffbf00}
+:root{--ink:#10243e;--bg:#d9e8f7;--accent:#0b4f9c;--danger:#a4161a;--line:#8a97a8;--ok:#0b6b2f;--focus:#ffbf00}
 *{box-sizing:border-box}
 body{margin:0;font:1.125rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
 header,main,footer{max-width:46rem;margin:0 auto;padding:1rem}
 header{border-bottom:4px solid var(--accent)}
-.brand{margin:0;font-weight:800;font-size:1.35rem}
+.brand{margin:0;font-weight:500;font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.2}
+.brand span{color:#0a6b2d;font-weight:800}
+main{background:#fff;margin:1rem auto;border:2px solid #9fbddc;border-radius:.6rem}
 h1{font-size:1.6rem;line-height:1.25;margin:.5rem 0 1rem}
 h2{font-size:1.25rem;margin:1.5rem 0 .5rem}
 nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
-nav a{display:inline-block;min-height:44px;padding:.55rem 1rem;border:2px solid var(--accent);border-radius:.4rem;color:var(--accent);font-weight:600;text-decoration:none}
+nav a{display:inline-block;background:#fff;min-height:44px;padding:.55rem 1rem;border:2px solid var(--accent);border-radius:.4rem;color:var(--accent);font-weight:600;text-decoration:none}
 nav a[aria-current=page]{background:var(--accent);color:#fff}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--focus)}
 .skip{position:absolute;left:-999px}
@@ -32,5 +34,6 @@ dt{font-weight:600}dd{margin:0}
 section.card{margin-top:1.5rem;padding:1rem;border:2px solid var(--ink);border-radius:.4rem}
 footer{margin-top:2rem;border-top:1px solid var(--line);font-size:1rem}
 [hidden]{display:none!important}
+@media (max-width:48rem){main{margin:1rem 0;border-radius:0;border-left:0;border-right:0}}
 @media (max-width:30rem){dl{grid-template-columns:1fr}button{width:100%}.row button{flex:1 1 100%}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
