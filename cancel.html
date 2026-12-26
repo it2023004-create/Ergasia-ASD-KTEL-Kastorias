@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ακύρωση εισιτηρίου – ΚΤΕΛ Καστοριάς (νέα έκδοση)</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="cancel">
+<a class="skip" href="#main">Μετάβαση στο κύριο περιεχόμενο</a>
+<header>
+<p class="brand">ΚΤΕΛ Καστοριάς</p>
+<nav aria-label="Κύριο μενού"><a href="index.html">Δρομολόγια</a><a href="discounts.html">Εκπτώσεις</a><a href="cancel.html" aria-current="page">Ακύρωση εισιτηρίου</a></nav>
+</header>
+<main id="main">
+<h1>Ακύρωση εισιτηρίου</h1>
+<p>Συμπληρώστε τον κωδικό και το email που δώσατε κατά τη δέσμευση.</p>
+<form id="lookup" novalidate>
+<div class="field"><label for="code">Κωδικός εισιτηρίου</label><input id="code" name="code" autocomplete="off" autocapitalize="characters"></div>
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+<button type="submit">Εύρεση εισιτηρίου</button>
+</form>
+<section id="ticket" class="card" hidden aria-labelledby="t-h">
+<h2 id="t-h">Στοιχεία εισιτηρίου</h2>
+<dl id="details"></dl>
+<button id="cancel" type="button" class="danger" hidden>Ακύρωση εισιτηρίου</button>
+<div id="ask" hidden>
+<p><strong>Θέλετε σίγουρα να ακυρώσετε αυτό το εισιτήριο;</strong></p>
+<div class="row"><button id="yes" type="button" class="danger">Ναι, ακύρωση</button><button id="no" type="button" class="secondary">Όχι, κρατάω το εισιτήριο</button></div>
+</div>
+</section>
+<div id="msg" class="msg" aria-live="polite"></div>
+</main>
+<footer><p>Εκπαιδευτική εργασία (ΑΣΔ 2026–27). Δεν είναι ο επίσημος ιστότοπος και τα δεδομένα είναι ψεύτικα.</p></footer>
+</body>
+</html>
