@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Αναζήτηση δρομολογίων – ΚΤΕΛ Καστοριάς (νέα έκδοση)</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="search">
+<a class="skip" href="#main">Μετάβαση στο κύριο περιεχόμενο</a>
+<header>
+<p class="brand">ΚΤΕΛ Καστοριάς</p>
+<nav aria-label="Κύριο μενού"><a href="index.html" aria-current="page">Δρομολόγια</a><a href="discounts.html">Εκπτώσεις</a><a href="cancel.html">Ακύρωση εισιτηρίου</a></nav>
+</header>
+<main id="main">
+<h1>Αναζήτηση δρομολογίων</h1>
+<form id="search" novalidate>
+<div class="field"><label for="from">Από</label><select id="from" name="from"><option selected>Καστοριά</option><option>Αθήνα</option><option>Θεσσαλονίκη</option></select></div>
+<div class="field"><label for="to">Προς</label><select id="to" name="to"><option>Καστοριά</option><option>Αθήνα</option><option selected>Θεσσαλονίκη</option></select></div>
+<div class="field"><label for="day">Ημέρα</label><select id="day" name="day"><option value="">Όλες οι ημέρες</option><option value="1">Δευτέρα</option><option value="2">Τρίτη</option><option value="3">Τετάρτη</option><option value="4">Πέμπτη</option><option value="5">Παρασκευή</option><option value="6">Σάββατο</option><option value="7">Κυριακή</option></select></div>
+<button type="submit">Αναζήτηση δρομολογίων</button>
+</form>
+<div id="results"></div>
+<div id="msg" class="msg" aria-live="polite"></div>
+</main>
+<footer><p>Εκπαιδευτική εργασία (ΑΣΔ 2026–27). Δεν είναι ο επίσημος ιστότοπος και τα δεδομένα είναι ψεύτικα.</p></footer>
+</body>
+</html>
